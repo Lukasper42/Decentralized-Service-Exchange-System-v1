@@ -187,7 +187,7 @@ GitHub (Code, CI), Vercel (Hosting der Funktionen), Supabase (Postgres), optiona
 | Buchhaltung / Escrow / Erhaltungsgleichung (spendable + escrow + appeal-escrow = ausgegebene Menge) | Implementiert und getestet | `projection.ts`, `accounting`-Tests [Q08]; 48 Abrechnungen [Q32] | Gebühr = `ceil(E·100/10000)`, Mindestbetrag 2 [Q11]. Nachrechnen der Salden aus den DB-Daten nicht erfolgt. |
 | Kontoerstellung (`AccountCreated`) inkl. UI | Implementiert und getestet | `createAccount` [Q15]; 6 `AccountCreated` je Test-Ledger [Q32] | 6 Testkonten; echte Nutzer nicht nachweisbar. |
 | Einladungen (`AccountInvited`) | Implementiert, aber nicht ausreichend getestet | Code in 6, Tests in 3 Dateien (Grep); kein Eintrag in den Test-Ledgern [Q32] | Kein Beleg aus laufender Umgebung. |
-| Währungsausgabe `CurrencyIssued` (2-von-3) | Implementiert, aber nicht ausreichend getestet | Tests in 6 Dateien (Grep); **nicht** in den Test-Ledgern gefunden [Q32] | Woher das Test-Guthaben stammt, ist aus den Ereignistypen nicht ersichtlich (vermutlich Genesis; *Annahme*). **UNGEKLÄRT.** |
+| Währungsausgabe `CurrencyIssued` (2-von-3) | Implementiert, aber nicht ausreichend getestet | Tests in 6 Dateien (Grep); **nicht** in den Test-Ledgern gefunden [Q32] | Woher das Test-Guthaben stammt, ist aus den Ereignistypen nicht ersichtlich (vermutlich Genesis; *Annahme*). Die Projektverantwortlichen geben an, das Guthaben stamme aus der Genesis-Konfiguration [Q37]; nicht gegen die Genesis-Datei geprüft. **UNGEKLÄRT.** |
 | Streitfall → Jury-Ziehung → Abstimmung → Urteil (eine Runde) | Implementiert, aber nicht ausreichend getestet | Unit-Tests [Q19]; im 14d-Ledger je 1× `JuryAssigned`/`DisputeResolved`, 3× `JuryVoted` [Q32] | Nur ein aufgelöster Fall, 6 Konten. Zweiter `DisputeOpened` ohne Jury-Zuweisung sichtbar. Fairness/Sybil-Verhalten ungetestet. |
 | Jury-Ersatz (`JurorReplaced`), Fristen (`DealAutoAccepted`, `DealExpired`) | Implementiert, aber nicht ausreichend getestet | Tests in 3/2/3 Dateien (Grep); keine Ledger-Belege [Q32] | Zeitbasierte Pfade nie in laufender Umgebung beobachtet. |
 | Berufung (`AppealOpened`, `AppealFeeSettled`) | Implementiert, aber nicht ausreichend getestet | Unit-Tests (`deal-machine.test.ts` u. a.); keine Ledger-Belege [Q32] | |
@@ -296,7 +296,7 @@ Die Summen stimmen (457 bzw. 479). **Prüfsummen** (SHA-256 über `entry_json` g
 
 **WIDERSPRÜCHLICH:** Das Runbook des 14-Tage-Tests erwartet nach dem Setup Sequenz 457, nach der ersten Stimme 458 und nach dem Abschluss 461 [Q23]. Tatsächlich stehen 479 Einträge, 74 angelegte Deals (Runbook: 48 Trainings-Deals plus Streitfall) und 2 eröffnete Streitfälle in der DB. Ob die 18 zusätzlichen Einträge aus mehreren Läufen, Korrekturversuchen oder anderem stammen, ist aus den Daten allein **UNGEKLÄRT**. (Das Runbook stellt ausdrücklich fest, das C8-Ledger mit 457 Einträgen sei vom 14-Tage-Schema getrennt.)
 
-*Hinweis zur Herkunft der Daten:* Wer die Ereignisse erzeugt hat (Skripte, Tester, Partner) ist aus der DB nicht ersichtlich. Die 14-Tage-Doku beschreibt einen Partnertest mit Skript und einem Juror im eigenen Browser [Q23]. Ob er stattgefunden hat und mit wem, ist **UNGEKLÄRT**.
+*Hinweis zur Herkunft der Daten:* Wer die Ereignisse erzeugt hat (Skripte, Tester, Partner) ist aus der DB nicht ersichtlich. Die 14-Tage-Doku beschreibt einen Partnertest mit Skript und einem Juror im eigenen Browser [Q23]. Ob er stattgefunden hat und mit wem, ist **UNGEKLÄRT**. Die Projektverantwortlichen geben an [Q37]: Erzeugt über die Testumgebung mit Testschlüsseln, keine Person zuordenbar, die Einträge 457–479 gehörten zum dokumentierten C8-Jurytest, ein vollständiger 14-Tage-Partnertest sei nicht nachgewiesen. Diese Angabe stützt die Lesart, dass der Partnertest nicht belegt ist; die Abweichung 479 gegenüber 461 erklärt sie nicht.
 
 ### 5.4 Unterschiede Code ⇄ Deployment ⇄ Datenbank
 
@@ -434,16 +434,26 @@ Reihenfolge nach Abhängigkeit. Keine Termine und keine Aufwandsschätzungen, we
 
 ## 10. Offene Fragen an die Projektverantwortlichen
 
-Diese Fragen sind aus den Quellen nicht beantwortbar.
+Diese Fragen sind aus den Quellen nicht beantwortbar. Zu den Fragen 2, 3, 4, 5 und 8 haben die Projektverantwortlichen am 2026-11-30 Angaben gemacht [Q37]. Diese Angaben sind **nicht unabhängig geprüft** und stehen unter „Angabe“. Was sie nicht beantworten, bleibt als offener Rest stehen.
 
 1. **Zielarchitektur:** Soll SkillX serverlos (Vercel + Supabase) oder auf einem eigenen Server (`ops/`) laufen? Welcher der vier Branches gilt als Referenz?
 2. **Zweck und Teilnehmer der Tests:** Wer hat die Einträge in `skillx_c8_runtime` (457) und `skillx_c8_14d_test` (479) erzeugt? Hat der 14-Tage-Partnertest stattgefunden, mit wem, mit welchem Ergebnis? Warum 479/74/2 statt 461/48/1?
+   - **Angabe [Q37]:** Die Einträge wurden über die SkillX-Testumgebung und deren Relay mit Testschlüsseln erzeugt; für keinen der 479 Einträge lässt sich aus den Daten eine einzelne Person als Urheber zuordnen. Die Einträge 457–479 gehören zum dokumentierten C8-Jurytest. Belegt sei nur der gezielte C8-Streitfall- und Jurytest, **nicht** ein vollständiger 14-tägiger Testlauf mit dem Partner.
+   - **Offener Rest:** Das Runbook sieht für den Jurytest nur 4 Einträge über 457 hinaus vor (Ziel 461) [Q23]; vorhanden sind 22 (479). Auch 74 angelegte Deals und 2 Streitfälle sind damit nicht erklärt. **UNGEKLÄRT.**
 3. **Herkunft des Test-Guthabens:** Wie kam die Währung auf die sechs Testkonten (Genesis, `CurrencyIssued`)? Wer hält die Policy-/Treasury-Schlüssel (2-von-3)?
+   - **Angabe [Q37]:** Das Test-Guthaben stammt aus der Genesis-Konfiguration der Testumgebung; vorgesehen sind 100.000 Treasury-Credits und 1.000 Credits je Testkonto; es handelt sich nicht um echtes Geld. Wer die 2-von-3-Schlüssel besitzt, ist bisher nicht belegt; die Projektverantwortlichen vermuten, dass ihre drei Multisig-Dateien die Schlüssel sein könnten.
+   - **Offener Rest:** Die Beträge wurden hier nicht gegen die aktive `genesis.json` oder die Ledger-Daten abgeglichen. Die Zuordnung der Schlüssel lässt sich prüfen, indem die Public Keys der drei Dateien mit `multisigMembers` in der aktiven `genesis.json` verglichen werden. **UNGEKLÄRT**, bis dieser Abgleich erfolgt ist. In den Test-Ledgern wurde kein `CurrencyIssued`-Ereignis gefunden (Kap. 4), was zu einer Ausgabe über die Genesis passt, sie aber nicht beweist.
 4. **Relay-Schlüssel:** Wo und wie ist er gesichert? Gibt es ein Verfahren bei Verlust/Kompromittierung?
+   - **Angabe [Q37]:** Der Schlüssel ist als geheime Umgebungsvariable `SKILLX_RELAY_PRIVATE_KEY` im Vercel-Projekt `skillx-web` hinterlegt und gilt nur für Preview-Deployments, nicht für Production. Das deckt sich mit der Vercel-Abfrage (Variable vorhanden, sensibel, Scope „preview“, [Q31]).
+   - **Offener Rest:** Ob es eine Sicherung außerhalb von Vercel gibt und wie bei Verlust oder Kompromittierung verfahren wird, ist nicht beantwortet. **UNGEKLÄRT.**
 5. **Datenbank:** Warum weicht die Migrationsversion `…165307` (DB) von `…165042` (Repo) ab? Wurde direkt in der DB gearbeitet? Sind Supabase-Backups/PITR aktiv?
+   - **Angabe [Q37]:** Das Projekt läuft auf dem Free-Plan, der keine zugesicherten automatischen täglichen Backups enthält. Ob derzeit einzelne Snapshots existieren, sei nicht geprüft.
+   - **Offener Rest:** Der Plan wurde hier nicht abgefragt. Die Frage nach der Migrationsversion und danach, ob direkt in der DB gearbeitet wurde, ist unbeantwortet. **UNGEKLÄRT.**
 6. **Notion-Archiv:** Soll das interne Archiv (`skillx`, `public.notion_*`) im selben Projekt bleiben? Wer darf es sehen?
 7. **Produktivbetrieb:** Gibt es einen Plan für Production-Variablen, Domain und Zugriffsschutz? Welcher Vercel-Plan ist vorgesehen (Hobby-Limits)?
 8. **Recht und Währung:** Ist die interne Währung rechtlich eingeordnet (kein Zahlungsmittel, kein E-Geld)? Wer ist Betreiber und Verantwortlicher (Datenschutz, AGB, Moderation)?
+   - **Angabe [Q37]:** Rechtlich ist das noch nicht vollständig geregelt.
+   - **Offener Rest:** Was geregelt ist und was fehlt, wurde nicht genannt. **UNGEKLÄRT.**
 9. **Zielgruppe und Einstieg:** Wer sind die ersten Nutzer, wie kommen sie ins System (Einladung/Genesis), und wer gibt Währung aus?
 10. **Schlüsselverwaltung:** Soll das Paket `keystore` in die Web-UI integriert oder der Browser-Vault beibehalten werden? Ist ein getrennter Wiederherstellungsschlüssel für Tester vorgesehen?
 11. **Kreishandel-Listener und Report-Receiver:** Wofür werden sie eingesetzt, wer betreibt sie?
@@ -495,6 +505,7 @@ Permalinks beziehen sich auf `master` @ `ed61367ac17d53e9de56d582c1cfe631661aa4b
 | Q34 | [`.github/workflows/smoke.yml`](https://github.com/Lukasper42/Decentralized-Service-Exchange-System-v1/blob/ed61367ac17d53e9de56d582c1cfe631661aa4b3/.github/workflows/smoke.yml); GitHub-Actions-Liste: keine Läufe |
 | Q35 | [`tools/smoke/README.md`](https://github.com/Lukasper42/Decentralized-Service-Exchange-System-v1/blob/ed61367ac17d53e9de56d582c1cfe631661aa4b3/tools/smoke/README.md), [`tools/load/README.md`](https://github.com/Lukasper42/Decentralized-Service-Exchange-System-v1/blob/ed61367ac17d53e9de56d582c1cfe631661aa4b3/tools/load/README.md) |
 | Q36 | [`docs/code-follow-up.md`](https://github.com/Lukasper42/Decentralized-Service-Exchange-System-v1/blob/ed61367ac17d53e9de56d582c1cfe631661aa4b3/skill-exchange-ledger/docs/code-follow-up.md), [`docs/moderation-options.md`](https://github.com/Lukasper42/Decentralized-Service-Exchange-System-v1/blob/ed61367ac17d53e9de56d582c1cfe631661aa4b3/skill-exchange-ledger/docs/moderation-options.md), [`CHANGELOG.md`](https://github.com/Lukasper42/Decentralized-Service-Exchange-System-v1/blob/ed61367ac17d53e9de56d582c1cfe631661aa4b3/skill-exchange-ledger/CHANGELOG.md) |
+| Q37 | Angaben der Projektverantwortlichen im Chat am 2026-11-30 zu den Fragen 2, 3, 4, 5 und 8 (Kap. 10). Schriftliche Auskunft, nicht gegen Daten oder Dateien abgeglichen |
 
 ## Anhang B – Was nicht verifiziert werden konnte
 
@@ -504,4 +515,5 @@ Permalinks beziehen sich auf `master` @ `ed61367ac17d53e9de56d582c1cfe631661aa4b
 - Supabase-Backup-/PITR-Einstellungen, Auth-/Storage-Konfiguration über Prüfung der Zeilenzahlen hinaus, Performance-Advisor.
 - Vollständige Commit-Historie (flacher Klon), GitHub-Code-/Secret-Scanning, Dependabot-Alarme.
 - Lokale Typprüfung/Lint (Netzwerk gesperrt); CI-Ergebnisse der Branches wurden nur als `success` aus der Workflow-Liste übernommen.
-- Rechtliche, organisatorische und geschäftliche Rahmenbedingungen (nicht Teil der Quellen).
+- Rechtliche, organisatorische und geschäftliche Rahmenbedingungen (nicht Teil der Quellen; laut [Q37] rechtlich noch nicht vollständig geregelt).
+- Die Angaben aus [Q37] (Herkunft der Einträge, Guthaben-Beträge, Schlüsselbesitz, Supabase-Plan) wurden nicht gegen `genesis.json`, die Multisig-Dateien oder das Supabase-Dashboard geprüft.
