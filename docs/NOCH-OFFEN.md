@@ -1,6 +1,8 @@
 # SkillX – Noch offen: Entscheidungshilfe
 
-**Stand:** 2026-12-01 (Untersuchung von GitHub, Vercel und Supabase am 2026-11-29 bis 2026-12-01)
+**Stand:** 2026-12-04 (Untersuchung von GitHub, Vercel und Supabase am 2026-11-29 bis 2026-12-01; Ledger-Stand erneut geprüft am 2026-12-04)
+
+> **Zeitkritisch, seit der zweiten Prüfung:** Die Berufungsfrist für den Streitfall im 14-Tage-Ledger (Deal `…ab`) endete am **2026-12-02 um 14:26:32 MEZ**. Es hat niemand berufen und niemand ausgezahlt. Die 100 Test-Credits liegen weiter im Escrow und können jederzeit an den Käufer zurückgezahlt werden. Nichts geschieht automatisch. Es ging nichts verloren. Einzelheiten, Quellen und weitere Fristen: [`ZWEITE-PRUEFUNG.md`](ZWEITE-PRUEFUNG.md).
 **Für wen:** Sie als Projektverantwortlicher, **ohne** Entwicklerwissen vorausgesetzt.
 **Zusammenhang:** Die Belege zu jeder Aussage stehen in [`PROJECT-OVERVIEW.md`](PROJECT-OVERVIEW.md). Dort sind sie mit `[Q..]` (Quelle) und Kapitelnummern verknüpft. Hier steht, **was Sie entscheiden müssen** und was nur noch **geprüft** werden muss.
 
@@ -263,7 +265,7 @@ Solange die Hauptlinie nicht der laufende Stand ist, weiß niemand sicher, was �
 
 ### E8 – Umgang mit dem 14-Tage-Test-Ledger
 
-**A.** Das Ledger `skillx_c8_14d_test` hat 479 Einträge, geschrieben in drei Phasen (2026-11-26, 2026-11-27, 2026-11-29). Die letzten Einträge (u. a. `DisputeResolved`) stammen vom 2026-11-29, 13:26 UTC. **BELEGT** [Kap. 5.3]. Ein vollständiger 14-Tage-Partnertest ist laut Ihrer Angabe nicht nachgewiesen. Das Runbook erwartet 461 Einträge, vorhanden sind 479. **WIDERSPRÜCHLICH** (siehe T7).
+**A.** Das Ledger `skillx_c8_14d_test` hat 479 Einträge, geschrieben in drei Phasen (2026-11-26, 2026-11-27, 2026-11-29). Die letzten Einträge (u. a. `DisputeResolved`) stammen vom 2026-11-29, 13:26 UTC. **BELEGT** [Kap. 5.3]. Auf den Streit folgt eine 3-Tage-Berufungsfrist (Ende: 2026-12-02, 13:26:32 UTC); sie ist ohne Berufung verstrichen, die Auszahlung der 100 Credits an den Käufer steht aus. Das Ledger steht am 2026-12-04 unverändert bei Eintrag 479. **BELEGT** (siehe `ZWEITE-PRUEFUNG.md`, Abschnitte 0 und 1). Das heißt für Möglichkeit 2 („einfrieren“): Vorher entscheiden, ob die Rückzahlung noch eingereicht oder bewusst offen gelassen wird. Ein vollständiger 14-Tage-Partnertest ist laut Ihrer Angabe nicht nachgewiesen. Das Runbook erwartet 461 Einträge, vorhanden sind 479. **WIDERSPRÜCHLICH** (siehe T7).
 
 **B.** Die Test-Adresse ist öffentlich und beschreibbar (mit gültigen Signaturen). Das Ledger ist der einzige Beleg für einen durchlaufenen Streitfall mit Jury. Er sollte nicht unbemerkt verändert oder gelöscht werden.
 

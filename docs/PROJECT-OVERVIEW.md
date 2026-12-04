@@ -5,6 +5,7 @@
 | **Gegenstand** | SkillX / „Decentralized Service Exchange System" (Repository `Lukasper42/Decentralized-Service-Exchange-System-v1`) |
 | **Untersuchungsstand** | GitHub, Vercel und Supabase wurden am **2026-11-29** abgefragt; Ergänzungen (Kap. 11, Standorte) am **2026-11-30/2026-12-01**; Dokument geschrieben am 2026-11-30 |
 | **Code-Basis** | `master` @ [`ed61367`](https://github.com/Lukasper42/Decentralized-Service-Exchange-System-v1/commit/ed61367ac17d53e9de56d582c1cfe631661aa4b3) (2026-11-09) sowie die vier nicht gemergten Branches (Kap. 5) |
+| **Zweite Prüfung** | Fristen, Geld/Escrow, Schlüssel, Infrastruktur, Betrieb/Recht und Vollständigkeit stehen in [`ZWEITE-PRUEFUNG.md`](ZWEITE-PRUEFUNG.md) (Stand 2026-12-01, Nachtrag 2026-12-04). **Dort ergänzt:** die Berufungsfrist von Deal `…ab` (14-Tage-Ledger) endete am 2026-12-02 um 14:26:32 MEZ; im Kapitel 5.3 und in Kap. 7 war diese Frist nicht ausgewiesen. Offene Escrows: 200 Credits im 14-Tage-Ledger, 100 im Runtime-Ledger. |
 | **Art des Dokuments** | Bestandsaufnahme. Es beschreibt, was nachweisbar vorhanden ist – nicht, was geplant oder gewünscht ist. |
 | **Methode** | Nur lesender Zugriff. Keine Datenbank-Schreibzugriffe, keine Migrationen, keine Deployments, keine Änderungen an Umgebungsvariablen, keine Transaktionen. Supabase wurde ausschließlich mit `SELECT`-Abfragen und Metadaten-Listen abgefragt. Geheimnisse (Schlüssel, Passwörter, Variablenwerte) wurden weder übernommen noch hier wiedergegeben; von Umgebungsvariablen stehen nur Namen und Gültigkeitsbereiche im Dokument. |
 
