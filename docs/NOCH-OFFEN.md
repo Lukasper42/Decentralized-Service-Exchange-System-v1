@@ -32,6 +32,41 @@ Jede wichtige Aussage trägt ein Label: **BELEGT** (ich habe es selbst gesehen),
 
 ---
 
+## Teil 0 – Entscheidungen vom 2026-12-05
+
+Die Projektverantwortlichen haben in einer Entscheidungsrunde (Multiple-Choice mit Claude, 2026-12-05) folgende Möglichkeiten gewählt. Das sind **Entscheidungen, noch keine Umsetzung**: an den Systemen wurde nichts geändert. Die Antworten sind Angaben der Projektverantwortlichen und nicht unabhängig geprüft.
+
+| Nr. | Gewählte Möglichkeit | Stand der Umsetzung |
+|---|---|---|
+| E1 | Schrittweise: zuerst #17, dann #19 in `master` | offen |
+| E2 | Production vorbereiten; zuerst ein eigenes Supabase-Projekt | offen |
+| E3 | Relay-Schlüssel so lassen (gilt für die Testumgebung; für Production braucht es später einen eigenen Schlüssel) | keine Aktion nötig, Backup des Schlüssels bleibt **UNGEKLÄRT** |
+| E4 | Manuelle Exporte vor wichtigen Testphasen | offen (erster Export fehlt; sichert nur die Datenbank, nicht den Relay-Schlüssel) |
+| E5 | Wird nach der technischen Prüfung T1 entschieden | offen |
+| E6 | Secret Scanning, Push Protection und Schutz für `master` | offen |
+| E7 | Notion-Archiv im Projekt lassen, Rechte für `anon`/`authenticated` entziehen | offen |
+| E8 | 14-Tage-Ledger weiterlaufen lassen; Rückzahlung von 100 Credits bei Deal `…ab` bewusst offen | Frist abgelaufen, siehe `ZWEITE-PRUEFUNG.md` |
+| E9 | Browser-Tresor und Wiederherstellungs-Wörter parallel | offen (Entwicklung nötig) |
+| E10 | Offene Beta | offen; **Hinweis:** erst nach E11 sinnvoll |
+| E11 | Rechtliche Erstberatung einplanen | offen |
+| E12 | Schriftliche Vereinbarung mit dem Partner „supreme“ | offen |
+| E13 | Die drei Nutzer-Regeln vor dem Pilot durchgehen | offen |
+| E14 | Offene PRs schließen oder mergen (nach Klärung von E12 für #1 und #3) | offen |
+| Deals `…aa` | Bewusst offen lassen (je 100 Credits im 14-Tage- und Runtime-Ledger) | bewusst offen |
+
+### Vorschlag für die Reihenfolge der Umsetzung (nicht verbindlich)
+
+1. **Technische Prüfungen T1 bis T3** (2026-12-06): danach E5 entscheiden.
+2. **E4:** ersten manuellen Export anlegen und lokal sicher ablegen.
+3. **E6:** Secret Scanning, Push Protection und Schutz für `master` in den GitHub-Einstellungen einschalten.
+4. **E7:** Rechte im Notion-Archiv entziehen (Entwickler, Datenbankänderung).
+5. **E11 und E12:** Erstberatung und Vereinbarung mit dem Partner anstoßen (laufen länger).
+6. **E1 und E14:** #17 prüfen und mergen, danach #19; Vorsicht: Ein Merge löst eine Production-Veröffentlichung in Vercel aus, die ohne Production-Variablen fehlschlägt (siehe E1, Teil G).
+7. **E2:** eigenes Supabase-Projekt, eigene Genesis, eigener Schlüssel, Domain, Zugriffsschutz.
+8. **E13, E9, E10:** vor dem Pilot; die offene Beta erst nach der Beratung (E11).
+
+---
+
 ## Teil 1 – Überblick: Was ist Entscheidung, was nur Prüfung?
 
 ### 1.1 Entscheidungen (nur Sie können sie treffen)
